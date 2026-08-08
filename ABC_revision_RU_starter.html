@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>The Alphabet — Interactive Practice</title>
+<style>
+  :root{
+    --purple:#5f4b8b; --purple2:#7b64ad; --ink:#2d2a36; --paper:#fffdf8;
+    --gold:#f2b84b; --green:#2f9e67; --red:#d84a4a; --soft:#f6f1ff; --line:#ded6ee;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;font-family:Arial,Helvetica,sans-serif;background:#eeeaf6;color:var(--ink);line-height:1.45}
+  .page{max-width:980px;margin:0 auto;background:var(--paper);min-height:100vh;padding:28px 28px 60px;box-shadow:0 0 30px rgba(0,0,0,.08)}
+  header{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:22px}
+  h1{margin:0;background:var(--purple);color:white;padding:10px 18px;border-radius:8px;font-size:30px}
+  .badge{width:56px;height:56px;border-radius:50%;display:grid;place-items:center;background:var(--purple);color:#fff;font-size:28px;font-weight:700}
+  .note{background:#fff7df;border-left:5px solid var(--gold);padding:12px 14px;border-radius:8px;margin-bottom:22px}
+  .exercise{background:white;border:1px solid var(--line);border-radius:18px;padding:20px;margin:18px 0;box-shadow:0 4px 12px rgba(95,75,139,.06)}
+  .ex-title{display:flex;align-items:center;gap:10px;margin-bottom:14px}
+  .num{width:38px;height:38px;border-radius:50%;background:#e9e2f7;border:2px solid var(--purple);display:grid;place-items:center;font-weight:700;font-size:20px}
+  h2{font-size:21px;margin:0}
+  .seq{font-size:22px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:8px 0}
+  .seq input,.word-input,.case-input,.letter-input{font:inherit;text-align:center;border:none;border-bottom:2px dotted #9b91ad;background:#fbf9ff;outline:none;padding:3px 5px;border-radius:4px 4px 0 0}
+  .seq input{width:42px;text-transform:none}
+  .group-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px}
+  .word-card{display:grid;grid-template-columns:70px 1fr;gap:12px;align-items:center;background:var(--soft);padding:12px;border-radius:12px}
+  .pic{font-size:46px;text-align:center}
+  .scramble{font-size:13px;color:#6d6477;margin-top:3px;letter-spacing:2px}
+  .word-input{width:100%;text-align:left;font-size:19px}
+  .case-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px}
+  .case-row{display:grid;grid-template-columns:90px 1fr;align-items:center;gap:10px}
+  .case-input{width:100%;text-align:left;font-size:18px}
+  .mini-groups{display:grid;grid-template-columns:repeat(auto-fit,minmax(245px,1fr));gap:12px}
+  .mini{background:#faf8fe;border:1px dashed #b9aed0;border-radius:14px;padding:12px}
+  .mini strong{display:block;margin-bottom:8px;color:var(--purple)}
+  .ending-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px}
+  .ending-card{background:#faf8fe;border-radius:12px;padding:12px;text-align:center}
+  .ending-card .pic{font-size:42px}
+  .ending{font-size:22px;margin:5px 0}
+  .letter-input{width:45px;font-size:22px}
+  .actions{margin-top:16px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+  button{border:0;border-radius:10px;padding:10px 16px;font-size:16px;font-weight:700;cursor:pointer}
+  .check{background:var(--purple);color:white}
+  .reset{background:#ece8f4;color:#413756}
+  .result{font-weight:700;min-height:24px}
+  .correct{border-bottom-color:var(--green)!important;background:#effbf4!important}
+  .wrong{border-bottom-color:var(--red)!important;background:#fff0f0!important}
+  .result.good{color:var(--green)} .result.bad{color:var(--red)}
+  .phonics{display:grid;grid-template-columns:80px 1fr;gap:8px 12px;background:#faf8fe;padding:14px;border-radius:12px}
+  .phonics div:nth-child(odd){font-weight:700;color:var(--purple)}
+  footer{margin-top:30px;color:#716a7c;font-size:13px;text-align:center}
+  @media (max-width:600px){.page{padding:18px 12px 40px}h1{font-size:24px}.word-card{grid-template-columns:56px 1fr}.pic{font-size:38px}}
+</style>
+</head>
+<body>
+<div class="page">
+<header><h1>The Alphabet</h1><div class="badge">1</div></header>
+<div class="note">Complete each exercise, then press <b>Check answers</b> directly underneath it. Green = correct, red = try again.</div>
+
+<section class="exercise" id="ex1">
+  <div class="ex-title"><div class="num">1</div><h2>Fill in the missing letters.</h2></div>
+  <div class="seq" data-ex="1">
+    <span>A</span><input data-answer="B"><input data-answer="C"><span>D</span><input data-answer="E"><input data-answer="F"><span>G</span><input data-answer="H">
+    <input data-answer="I"><span>J</span><input data-answer="K"><input data-answer="L"><input data-answer="M"><span>N</span><input data-answer="O"><input data-answer="P"><span>Q</span>
+    <input data-answer="R"><span>S</span><input data-answer="T"><input data-answer="U"><span>V</span><input data-answer="W"><input data-answer="X"><span>Y</span><input data-answer="Z">
+  </div>
+  <div class="actions"><button class="check" onclick="checkExercise('ex1')">Check answers</button><button class="reset" onclick="resetExercise('ex1')">Try again</button><span class="result"></span></div>
+</section>
+
+<section class="exercise" id="ex2">
+  <div class="ex-title"><div class="num">2</div><h2>Look at the pictures. Look at the letters. Write the words.</h2></div>
+  <div class="group-grid">
+    <div class="word-card"><div class="pic">🪆</div><div><input class="word-input" data-answer="doll" placeholder="1"><div class="scramble">l d o l</div></div></div>
+    <div class="word-card"><div class="pic">🍎</div><div><input class="word-input" data-answer="apple" placeholder="2"><div class="scramble">l p a p e</div></div></div>
+    <div class="word-card"><div class="pic">☂️</div><div><input class="word-input" data-answer="umbrella" placeholder="3"><div class="scramble">l b l u r a m e</div></div></div>
+    <div class="word-card"><div class="pic">👒</div><div><input class="word-input" data-answer="hat" placeholder="4"><div class="scramble">t a h</div></div></div>
+    <div class="word-card"><div class="pic">👨</div><div><input class="word-input" data-answer="man" placeholder="5"><div class="scramble">a m n</div></div></div>
+    <div class="word-card"><div class="pic">🫙</div><div><input class="word-input" data-answer="jam" placeholder="6"><div class="scramble">a j m</div></div></div>
+    <div class="word-card"><div class="pic">👸</div><div><input class="word-input" data-answer="queen" placeholder="7"><div class="scramble">n e q u e</div></div></div>
+    <div class="word-card"><div class="pic">🍋</div><div><input class="word-input" data-answer="lemon" placeholder="8"><div class="scramble">e o n l m</div></div></div>
+    <div class="word-card"><div class="pic">⌚</div><div><input class="word-input" data-answer="watch" placeholder="9"><div class="scramble">h a w c t</div></div></div>
+  </div>
+  <div class="actions"><button class="check" onclick="checkExercise('ex2')">Check answers</button><button class="reset" onclick="resetExercise('ex2')">Try again</button><span class="result"></span></div>
+</section>
+
+<section class="exercise" id="ex3">
+  <div class="ex-title"><div class="num">3</div><h2>Fill in the missing small letters.</h2></div>
+  <div class="seq">
+    <input data-answer="a"><span>b</span><input data-answer="c"><span>d</span><input data-answer="e"><span>f</span><input data-answer="g"><span>h</span><input data-answer="i"><span>j</span><input data-answer="k"><span>l</span><input data-answer="m"><span>n</span><input data-answer="o"><span>p</span><input data-answer="q"><span>r</span><input data-answer="s"><span>t</span><input data-answer="u"><span>v</span><input data-answer="w"><span>x</span><input data-answer="y"><span>z</span>
+  </div>
+  <div class="actions"><button class="check" onclick="checkExercise('ex3', true)">Check answers</button><button class="reset" onclick="resetExercise('ex3')">Try again</button><span class="result"></span></div>
+</section>
+
+<section class="exercise" id="ex4">
+  <div class="ex-title"><div class="num">4</div><h2>Fill in the missing capital letters.</h2></div>
+  <div class="seq">
+    <span>A</span><input data-answer="B"><span>C</span><input data-answer="D"><span>E</span><input data-answer="F"><span>G</span><input data-answer="H"><span>I</span><input data-answer="J"><span>K</span><input data-answer="L"><span>M</span><input data-answer="N"><span>O</span><input data-answer="P"><span>Q</span><input data-answer="R"><span>S</span><input data-answer="T"><span>U</span><input data-answer="V"><span>W</span><input data-answer="X"><span>Y</span><input data-answer="Z">
+  </div>
+  <div class="actions"><button class="check" onclick="checkExercise('ex4', true)">Check answers</button><button class="reset" onclick="resetExercise('ex4')">Try again</button><span class="result"></span></div>
+</section>
+
+<section class="exercise" id="ex5">
+  <div class="ex-title"><div class="num">5</div><h2>Fill in the missing letters.</h2></div>
+  <div class="mini-groups">
+    <div class="mini"><strong>1</strong><div class="seq"><span>G</span><input data-answer="H"><input data-answer="I"><span>J</span></div></div>
+    <div class="mini"><strong>2</strong><div class="seq"><span>T</span><input data-answer="U"><span>V</span><input data-answer="W"></div></div>
+    <div class="mini"><strong>3</strong><div class="seq"><span>C</span><span>D</span><input data-answer="E"><input data-answer="F"></div></div>
+    <div class="mini"><strong>4</strong><div class="seq"><input data-answer="M"><span>N</span><input data-answer="O"><span>P</span></div></div>
+    <div class="mini"><strong>5</strong><div class="seq"><span>R</span><input data-answer="S"><input data-answer="T"><span>U</span></div></div>
+    <div class="mini"><strong>6</strong><div class="seq"><span>W</span><input data-answer="X"><span>Y</span><input data-answer="Z"></div></div>
+  </div>
+  <div class="actions"><button class="check" onclick="checkExercise('ex5', true)">Check answers</button><button class="reset" onclick="resetExercise('ex5')">Try again</button><span class="result"></span></div>
+</section>
+
+<section class="exercise" id="ex6">
+  <div class="ex-title"><div class="num">6</div><h2>Write in capital letters.</h2></div>
+  <div class="case-grid">
+    <div class="case-row"><span>dog</span><input class="case-input" data-answer="DOG"></div>
+    <div class="case-row"><span>apple</span><input class="case-input" data-answer="APPLE"></div>
+    <div class="case-row"><span>umbrella</span><input class="case-input" data-answer="UMBRELLA"></div>
+    <div class="case-row"><span>jam</span><input class="case-input" data-answer="JAM"></div>
+    <div class="case-row"><span>queen</span><input class="case-input" data-answer="QUEEN"></div>
+    <div class="case-row"><span>watch</span><input class="case-input" data-answer="WATCH"></div>
+    <div class="case-row"><span>lemon</span><input class="case-input" data-answer="LEMON"></div>
+    <div class="case-row"><span>train</span><input class="case-input" data-answer="TRAIN"></div>
+    <div class="case-row"><span>cat</span><input class="case-input" data-answer="CAT"></div>
+    <div class="case-row"><span>glass</span><input class="case-input" data-answer="GLASS"></div>
+  </div>
+  <div class="actions"><button class="check" onclick="checkExercise('ex6', true)">Check answers</button><button class="reset" onclick="resetExercise('ex6')">Try again</button><span class="result"></span></div>
+</section>
+
+<section class="exercise" id="ex7">
+  <div class="ex-title"><div class="num">7</div><h2>Write in small letters.</h2></div>
+  <div class="case-grid">
+    <div class="case-row"><span>CAT</span><input class="case-input" data-answer="cat"></div>
+    <div class="case-row"><span>EGG</span><input class="case-input" data-answer="egg"></div>
+    <div class="case-row"><span>NOSE</span><input class="case-input" data-answer="nose"></div>
+    <div class="case-row"><span>YO-YO</span><input class="case-input" data-answer="yo-yo"></div>
+    <div class="case-row"><span>KITE</span><input class="case-input" data-answer="kite"></div>
+    <div class="case-row"><span>ONION</span><input class="case-input" data-answer="onion"></div>
+    <div class="case-row"><span>ZOO</span><input class="case-input" data-answer="zoo"></div>
+    <div class="case-row"><span>PEN</span><input class="case-input" data-answer="pen"></div>
+    <div class="case-row"><span>TRAIN</span><input class="case-input" data-answer="train"></div>
+    <div class="case-row"><span>FROG</span><input class="case-input" data-answer="frog"></div>
+  </div>
+  <div class="actions"><button class="check" onclick="checkExercise('ex7', true)">Check answers</button><button class="reset" onclick="resetExercise('ex7')">Try again</button><span class="result"></span></div>
+</section>
+
+<section class="exercise" id="ex8">
+  <div class="ex-title"><div class="num">8</div><h2>Write the first letter of each word.</h2></div>
+  <div class="ending-grid">
+    <div class="ending-card"><div class="pic">🧅</div><div class="ending"><input class="letter-input" data-answer="o">nion</div></div>
+    <div class="ending-card"><div class="pic">⭐</div><div class="ending"><input class="letter-input" data-answer="s">tar</div></div>
+    <div class="ending-card"><div class="pic">👃</div><div class="ending"><input class="letter-input" data-answer="n">ose</div></div>
+    <div class="ending-card"><div class="pic">🍎</div><div class="ending"><input class="letter-input" data-answer="a">pple</div></div>
+    <div class="ending-card"><div class="pic">🥚</div><div class="ending"><input class="letter-input" data-answer="e">gg</div></div>
+    <div class="ending-card"><div class="pic">👒</div><div class="ending"><input class="letter-input" data-answer="h">at</div></div>
+    <div class="ending-card"><div class="pic">🫙</div><div class="ending"><input class="letter-input" data-answer="j">am</div></div>
+    <div class="ending-card"><div class="pic">🐸</div><div class="ending"><input class="letter-input" data-answer="f">rog</div></div>
+  </div>
+  <div class="actions"><button class="check" onclick="checkExercise('ex8', true)">Check answers</button><button class="reset" onclick="resetExercise('ex8')">Try again</button><span class="result"></span></div>
+</section>
+
+<section class="exercise">
+  <div class="ex-title"><div class="num">9</div><h2>Listen and repeat — sound patterns</h2></div>
+  <div class="phonics">
+    <div>th</div><div>this, that, them, there, they, thin, thief, three, thing</div>
+    <div>ch</div><div>chart, cherry, chess, child, church, chin, chair</div>
+    <div>ph</div><div>phone, photo, Philip</div>
+    <div>sh</div><div>ship, shop, shell, shut, shoe, shot</div>
+  </div>
+</section>
+
+<footer>Interactive adaptation of the exercises from the uploaded Starter alphabet pages. Your answers are checked locally in your browser.</footer>
+</div>
+<script>
+function norm(s){return s.trim().replace(/\s+/g,' ')}
+function checkExercise(id, caseSensitive=false){
+  const box=document.getElementById(id);
+  const inputs=[...box.querySelectorAll('input[data-answer]')];
+  let ok=0;
+  inputs.forEach(inp=>{
+    const ans=norm(inp.dataset.answer);
+    const val=norm(inp.value);
+    const good=caseSensitive ? val===ans : val.toLowerCase()===ans.toLowerCase();
+    inp.classList.toggle('correct',good);
+    inp.classList.toggle('wrong',!good);
+    if(good) ok++;
+  });
+  const r=box.querySelector('.result');
+  if(ok===inputs.length){r.textContent=`Excellent! ${ok}/${inputs.length} correct.`;r.className='result good'}
+  else{r.textContent=`${ok}/${inputs.length} correct. Check the red answers and try again.`;r.className='result bad'}
+}
+function resetExercise(id){
+  const box=document.getElementById(id);
+  box.querySelectorAll('input[data-answer]').forEach(inp=>{inp.value='';inp.classList.remove('correct','wrong')});
+  const r=box.querySelector('.result'); if(r){r.textContent='';r.className='result'}
+}
+</script>
+</body>
+</html>
